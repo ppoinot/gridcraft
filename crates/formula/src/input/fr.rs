@@ -15,8 +15,9 @@
 //!
 //! Errors: PhpSpreadsheet's `locale/fr/config` for the classic values whose French spelling
 //! differs (`#NUL!`, `#VALEUR!`, `#NOM?`, `#NOMBRE!`). `#DIV/0!`, `#REF!` and `#N/A` are the
-//! same as English. `#EPARS!` is the spelling on Microsoft's French spill page. `#CALC!` and
-//! `#GETTING_DATA` stay English: a French token was not confirmed.
+//! same as English. `#PROPAGATION!` is the spelling on Microsoft's current French spill page.
+//! `#EPARS!`, the previous spelling, is accepted on entry only. `#CALC!` and `#GETTING_DATA`
+//! stay English: a French token was not confirmed.
 //!
 //! Table specifiers: Microsoft's fr-fr structured-reference page (`#Tout`, `#Données`,
 //! `#En-têtes`, `#Totaux`, `#Cette ligne`). The page's specifier table still says `#Headers`
@@ -263,12 +264,12 @@ const FUNCTIONS: &[(&str, &str)] = &[
     ("LOOKUP", "RECHERCHE"),
     ("LOWER", "MINUSCULE"),
     ("MATCH", "EQUIV"),
-    ("MAXIFS", "MAX.SI"),
+    ("MAXIFS", "MAX.SI.ENS"),
     ("MDETERM", "DETERMAT"),
     ("MDURATION", "DUREE.MODIFIEE"),
     ("MEDIAN", "MEDIANE"),
     ("MID", "STXT"),
-    ("MINIFS", "MIN.SI"),
+    ("MINIFS", "MIN.SI.ENS"),
     ("MINVERSE", "INVERSEMAT"),
     ("MMULT", "PRODUITMAT"),
     ("MODE.MULT", "MODE.MULTIPLE"),
@@ -433,8 +434,8 @@ const ERRORS: &[(CellError, &str)] = &[
     (CellError::Value, "#VALEUR!"),
     (CellError::Name, "#NOM?"),
     (CellError::Num, "#NOMBRE!"),
-    (CellError::Spill, "#EPARS!"),
+    (CellError::Spill, "#PROPAGATION!"),
 ];
 
-/// Entry-only spellings. None were confirmed beyond the display forms above.
-const ERROR_ALIASES: &[(CellError, &str)] = &[];
+/// `#EPARS!` is the previous French spelling of `#SPILL!`. Display uses `#PROPAGATION!`.
+const ERROR_ALIASES: &[(CellError, &str)] = &[(CellError::Spill, "#EPARS!")];

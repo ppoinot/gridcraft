@@ -55,7 +55,7 @@ still shown in English, as in Spanish.
 383 French function names (`SOMME`, `SI`, `RECHERCHEV`, `RECHERCHEX`…; the other functions keep
 their English names there too, e.g. `MAX`, `COS`, `LET`), `VRAI`/`FAUX`, the same separators as
 Spanish and Polish, the French error values that differ from English (`#VALEUR!`, `#NOM?`,
-`#NOMBRE!`, `#NUL!`, `#EPARS!`; `#DIV/0!`, `#REF!`, `#N/A`, `#CALC!` and `#GETTING_DATA` stay
+`#NOMBRE!`, `#NUL!`, `#PROPAGATION!` (`#EPARS!` is accepted on entry); `#DIV/0!`, `#REF!`, `#N/A`, `#CALC!` and `#GETTING_DATA` stay
 as in English) and table specifiers with `;` between parts
 (`Tableau1[[#En-têtes];[Montant]]`). English names and error values typed in French mode are
 accepted. Cell values (`TRUE`, `#DIV/0!` in the grid) are still shown in English, as in Spanish

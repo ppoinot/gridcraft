@@ -80,6 +80,8 @@ fn french_names_beyond_the_common_functions() {
         ("GROUPER.PAR(A1:A3;B1:B3;MOYENNE)", "GROUPBY(A1:A3,B1:B3,AVERAGE)"),
         ("PIVOTER.PAR(A1:A3;B1:B3;C1:C3;SOMME)", "PIVOTBY(A1:A3,B1:B3,C1:C3,SUM)"),
         ("POURCENTAGE.DE(A1;B1)", "PERCENTOF(A1,B1)"),
+        ("MAX.SI.ENS(A1:A9;B1:B9;\">0\")", "MAXIFS(A1:A9,B1:B9,\">0\")"),
+        ("MIN.SI.ENS(A1:A9;B1:B9;\">0\")", "MINIFS(A1:A9,B1:B9,\">0\")"),
         ("SI.MULTIPLE(A1;1;\"a\";\"b\")", "SWITCH(A1,1,\"a\",\"b\")"),
         // Functions French Excel keeps in English.
         ("MAX(COS(1);MOD(5;2))", "MAX(COS(1),MOD(5,2))"),
@@ -96,7 +98,7 @@ fn french_error_values() {
         ("#VALEUR!", "#VALUE!"),
         ("#NOM?", "#NAME?"),
         ("#NOMBRE!", "#NUM!"),
-        ("#EPARS!", "#SPILL!"),
+        ("#PROPAGATION!", "#SPILL!"),
         // Same spelling as English.
         ("#DIV/0!", "#DIV/0!"),
         ("#REF!", "#REF!"),
@@ -109,8 +111,13 @@ fn french_error_values() {
         assert_eq!(print_input(&expr, FormulaLocale::Fr, |_| false).unwrap(), format!("SIERREUR({fr};0)"));
     }
     assert_eq!(input("=#valeur!"), "#VALUE!");
+    assert_eq!(input("=#propagation!"), "#SPILL!");
     assert_eq!(input("=#epars!"), "#SPILL!");
     assert_eq!(input("=#VALUE!"), "#VALUE!");
+    // The previous spill spelling is accepted, and shown as the current one.
+    let old = parse_input("SIERREUR(#EPARS!;0)", FormulaLocale::Fr, |_| false).unwrap();
+    assert_eq!(print(&old), "IFERROR(#SPILL!,0)");
+    assert_eq!(print_input(&old, FormulaLocale::Fr, |_| false).unwrap(), "SIERREUR(#PROPAGATION!;0)");
     // Other languages keep the English spellings.
     assert!(parse_input("=#VALEUR!", FormulaLocale::Es, |_| false).is_err());
 }
