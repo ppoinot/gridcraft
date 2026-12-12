@@ -10,6 +10,7 @@ formulas.
 | English | `SUM`, `IF`, `VLOOKUP` | — | `TRUE`, `FALSE` | `#VALUE!`, `#N/A` | `,` / `.` | `,` / `;` | `#Headers`, `#This Row` |
 | Español | `SUMA`, `SI`, `BUSCARV` | 15 | `VERDADERO`, `FALSO` | `#¡VALOR!`, `#N/D` | `;` / `,` | `\` / `;` | `#Encabezados`, `#Esta fila` |
 | Polski | `SUMA`, `JEŻELI`, `WYSZUKAJ.PIONOWO` | 434 | `PRAWDA`, `FAŁSZ` | `#ARG!`, `#N/D` | `;` / `,` | `\` / `;` | `#Nagłówki`, `#Ten wiersz` |
+| Français | `SOMME`, `SI`, `RECHERCHEV` | 383 | `VRAI`, `FAUX` | `#VALEUR!`, `#N/A` | `;` / `,` | `\` / `;` | `#En-têtes`, `#Cette ligne` |
 
 The Spanish function names:
 
@@ -49,6 +50,16 @@ same separators as Spanish, Polish error values (`#DZIEL/0!`, `#N/D`, `#ARG!`, `
 table specifiers with `;` between parts (`Tabela1[[#Nagłówki];[Kwota]]`). English names and
 error values typed in Polish mode are accepted. Cell values (`TRUE`, `#DIV/0!` in the grid) are
 still shown in English, as in Spanish.
+
+**French** (`FormulaLocale::Fr`, selected by the French interface language) follows French Excel:
+383 French function names (`SOMME`, `SI`, `RECHERCHEV`, `RECHERCHEX`…; the other functions keep
+their English names there too, e.g. `MAX`, `COS`, `LET`), `VRAI`/`FAUX`, the same separators as
+Spanish and Polish, the French error values that differ from English (`#VALEUR!`, `#NOM?`,
+`#NOMBRE!`, `#NUL!`, `#EPARS!`; `#DIV/0!`, `#REF!`, `#N/A`, `#CALC!` and `#GETTING_DATA` stay
+as in English) and table specifiers with `;` between parts
+(`Tableau1[[#En-têtes];[Montant]]`). English names and error values typed in French mode are
+accepted. Cell values (`TRUE`, `#DIV/0!` in the grid) are still shown in English, as in Spanish
+and Polish.
 
 The cell editor, formula bar, Show Formulas, autocomplete, the Formula ribbon, Insert Function, and argument hints
 use the selected formula language. Common Spanish function help is translated; functions
